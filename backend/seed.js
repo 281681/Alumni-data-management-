@@ -10,10 +10,7 @@ const Event = require('./models/Event');
 // Connect to database
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(process.env.MONGODB_URI);
     console.log('MongoDB Connected for seeding...');
   } catch (error) {
     console.error('Database connection error:', error.message);
@@ -21,165 +18,165 @@ const connectDB = async () => {
   }
 };
 
-// Sample users data
+// Sample users data (Indian context)
 const sampleUsers = [
   {
-    firstName: 'John',
-    lastName: 'Smith',
-    email: 'john.smith@example.com',
+    firstName: 'Aarav',
+    lastName: 'Sharma',
+    email: 'aarav.sharma@example.com',
     password: 'password123',
     role: 'alumni',
-    phone: '+1-555-0101',
+    phone: '+91-98765-0101',
     dateOfBirth: new Date('1990-05-15'),
     gender: 'male',
     address: {
-      street: '123 Main St',
-      city: 'New York',
-      state: 'NY',
-      country: 'USA',
-      zipCode: '10001'
+      street: '12 MG Road',
+      city: 'Bengaluru',
+      state: 'Karnataka',
+      country: 'India',
+      zipCode: '560001'
     },
     isVerified: true
   },
   {
-    firstName: 'Sarah',
-    lastName: 'Johnson',
-    email: 'sarah.johnson@example.com',
+    firstName: 'Isha',
+    lastName: 'Verma',
+    email: 'isha.verma@example.com',
     password: 'password123',
     role: 'alumni',
-    phone: '+1-555-0102',
+    phone: '+91-98765-0102',
     dateOfBirth: new Date('1988-08-22'),
     gender: 'female',
     address: {
-      street: '456 Oak Ave',
-      city: 'San Francisco',
-      state: 'CA',
-      country: 'USA',
-      zipCode: '94102'
+      street: '221B Rajpur Road',
+      city: 'New Delhi',
+      state: 'Delhi',
+      country: 'India',
+      zipCode: '110001'
     },
     isVerified: true
   },
   {
-    firstName: 'Michael',
-    lastName: 'Brown',
-    email: 'michael.brown@example.com',
+    firstName: 'Rohan',
+    lastName: 'Mehta',
+    email: 'rohan.mehta@example.com',
     password: 'password123',
     role: 'alumni',
-    phone: '+1-555-0103',
+    phone: '+91-98765-0103',
     dateOfBirth: new Date('1992-03-10'),
     gender: 'male',
     address: {
-      street: '789 Pine St',
-      city: 'Seattle',
-      state: 'WA',
-      country: 'USA',
-      zipCode: '98101'
+      street: '5 Marine Drive',
+      city: 'Mumbai',
+      state: 'Maharashtra',
+      country: 'India',
+      zipCode: '400001'
     },
     isVerified: true
   },
   {
-    firstName: 'Emily',
-    lastName: 'Davis',
-    email: 'emily.davis@example.com',
+    firstName: 'Neha',
+    lastName: 'Kapoor',
+    email: 'neha.kapoor@example.com',
     password: 'password123',
     role: 'alumni',
-    phone: '+1-555-0104',
+    phone: '+91-98765-0104',
     dateOfBirth: new Date('1991-11-05'),
     gender: 'female',
     address: {
-      street: '321 Elm St',
-      city: 'Boston',
-      state: 'MA',
-      country: 'USA',
-      zipCode: '02101'
+      street: '89 Salt Lake',
+      city: 'Kolkata',
+      state: 'West Bengal',
+      country: 'India',
+      zipCode: '700091'
     },
     isVerified: true
   },
   {
-    firstName: 'David',
-    lastName: 'Wilson',
-    email: 'david.wilson@example.com',
+    firstName: 'Vikram',
+    lastName: 'Singh',
+    email: 'vikram.singh@example.com',
     password: 'password123',
     role: 'alumni',
-    phone: '+1-555-0105',
+    phone: '+91-98765-0105',
     dateOfBirth: new Date('1989-07-18'),
     gender: 'male',
     address: {
-      street: '654 Maple Dr',
-      city: 'Austin',
-      state: 'TX',
-      country: 'USA',
-      zipCode: '73301'
+      street: '42 Banjara Hills',
+      city: 'Hyderabad',
+      state: 'Telangana',
+      country: 'India',
+      zipCode: '500034'
     },
     isVerified: true
   },
   {
-    firstName: 'Admin',
-    lastName: 'User',
+    firstName: 'Rajesh',
+    lastName: 'Kumar',
     email: 'admin@alumni.com',
     password: 'admin123',
     role: 'admin',
-    phone: '+1-555-0000',
+    phone: '+91-90000-00000',
     isVerified: true
   },
   {
-    firstName: 'Alex',
-    lastName: 'Johnson',
-    email: 'alex.johnson@student.edu',
+    firstName: 'Ananya',
+    lastName: 'Rao',
+    email: 'ananya.rao@student.edu',
     password: 'student123',
     role: 'student',
-    phone: '+1-555-0201',
+    phone: '+91-98765-0201',
     dateOfBirth: new Date('2002-03-15'),
-    gender: 'male',
+    gender: 'female',
     isVerified: true
   },
   {
-    firstName: 'Maria',
-    lastName: 'Garcia',
-    email: 'maria.garcia@student.edu',
+    firstName: 'Kunal',
+    lastName: 'Patel',
+    email: 'kunal.patel@student.edu',
     password: 'student123',
     role: 'student',
-    phone: '+1-555-0202',
+    phone: '+91-98765-0202',
     dateOfBirth: new Date('2001-07-22'),
-    gender: 'female',
+    gender: 'male',
     isVerified: true
   },
   {
-    firstName: 'James',
-    lastName: 'Wilson',
-    email: 'james.wilson@student.edu',
+    firstName: 'Priya',
+    lastName: 'Nair',
+    email: 'priya.nair@student.edu',
     password: 'student123',
     role: 'student',
-    phone: '+1-555-0203',
+    phone: '+91-98765-0203',
     dateOfBirth: new Date('2003-11-10'),
-    gender: 'male',
-    isVerified: true
-  },
-  {
-    firstName: 'Sarah',
-    lastName: 'Lee',
-    email: 'sarah.lee@student.edu',
-    password: 'student123',
-    role: 'student',
-    phone: '+1-555-0204',
-    dateOfBirth: new Date('2002-05-18'),
     gender: 'female',
     isVerified: true
   },
   {
-    firstName: 'David',
-    lastName: 'Brown',
-    email: 'david.brown@student.edu',
+    firstName: 'Arjun',
+    lastName: 'Iyer',
+    email: 'arjun.iyer@student.edu',
     password: 'student123',
     role: 'student',
-    phone: '+1-555-0205',
-    dateOfBirth: new Date('2001-09-25'),
+    phone: '+91-98765-0204',
+    dateOfBirth: new Date('2002-05-18'),
     gender: 'male',
+    isVerified: true
+  },
+  {
+    firstName: 'Simran',
+    lastName: 'Kaur',
+    email: 'simran.kaur@student.edu',
+    password: 'student123',
+    role: 'student',
+    phone: '+91-98765-0205',
+    dateOfBirth: new Date('2001-09-25'),
+    gender: 'female',
     isVerified: true
   }
 ];
 
-// Sample alumni data
+// Sample alumni data (Indian context)
 const sampleAlumni = [
   {
     studentId: 'STU001',
@@ -188,18 +185,18 @@ const sampleAlumni = [
     department: 'Computer Science',
     specialization: 'Software Engineering',
     currentJobTitle: 'Senior Software Engineer',
-    currentCompany: 'Google',
-    industry: 'Technology',
+    currentCompany: 'Infosys',
+    industry: 'IT Services',
     workExperience: [
       {
-        company: 'Google',
+        company: 'Infosys',
         position: 'Senior Software Engineer',
         startDate: new Date('2020-01-01'),
         current: true,
         description: 'Leading development of cloud infrastructure solutions'
       },
       {
-        company: 'Microsoft',
+        company: 'TCS',
         position: 'Software Engineer',
         startDate: new Date('2018-06-01'),
         endDate: new Date('2019-12-31'),
@@ -216,21 +213,21 @@ const sampleAlumni = [
       }
     ],
     socialLinks: {
-      linkedin: 'https://linkedin.com/in/johnsmith',
-      github: 'https://github.com/johnsmith',
-      website: 'https://johnsmith.dev'
+      linkedin: 'https://linkedin.com/in/aaravsharma',
+      github: 'https://github.com/aaravsharma',
+      website: 'https://aarav.dev'
     },
     bio: 'Passionate software engineer with 8+ years of experience in full-stack development. Love mentoring new developers and contributing to open source projects.',
     isAvailableForMentorship: true,
     mentorshipAreas: ['Software Engineering', 'Career Development', 'Technical Interviews'],
     isAvailableForHiring: false,
     jobPreferences: {
-      location: ['San Francisco', 'Remote'],
+      location: ['Bengaluru', 'Remote'],
       remote: true,
       salaryRange: {
         min: 120000,
         max: 180000,
-        currency: 'USD'
+        currency: 'INR'
       }
     }
   },
@@ -238,21 +235,21 @@ const sampleAlumni = [
     studentId: 'STU002',
     graduationYear: 2013,
     degree: 'Master',
-    department: 'Business Administration',
+    department: 'MBA',
     specialization: 'Marketing',
     currentJobTitle: 'Marketing Director',
-    currentCompany: 'Apple',
-    industry: 'Technology',
+    currentCompany: 'Hindustan Unilever',
+    industry: 'FMCG',
     workExperience: [
       {
-        company: 'Apple',
+        company: 'Hindustan Unilever',
         position: 'Marketing Director',
         startDate: new Date('2019-03-01'),
         current: true,
         description: 'Leading global marketing campaigns for consumer products'
       },
       {
-        company: 'Nike',
+        company: 'Marico',
         position: 'Senior Marketing Manager',
         startDate: new Date('2016-01-01'),
         endDate: new Date('2019-02-28'),
@@ -269,20 +266,20 @@ const sampleAlumni = [
       }
     ],
     socialLinks: {
-      linkedin: 'https://linkedin.com/in/sarahjohnson',
-      twitter: 'https://twitter.com/sarahjohnson'
+      linkedin: 'https://linkedin.com/in/ishaverma',
+      twitter: 'https://twitter.com/ishaverma'
     },
     bio: 'Strategic marketing professional with expertise in digital campaigns and brand development. Passionate about creating meaningful connections between brands and consumers.',
     isAvailableForMentorship: true,
     mentorshipAreas: ['Marketing Strategy', 'Brand Development', 'Digital Marketing'],
     isAvailableForHiring: true,
     jobPreferences: {
-      location: ['San Francisco', 'New York'],
+      location: ['Mumbai', 'New Delhi'],
       remote: false,
       salaryRange: {
         min: 100000,
         max: 150000,
-        currency: 'USD'
+        currency: 'INR'
       }
     }
   },
@@ -293,18 +290,18 @@ const sampleAlumni = [
     department: 'Electrical Engineering',
     specialization: 'Embedded Systems',
     currentJobTitle: 'Hardware Engineer',
-    currentCompany: 'Tesla',
+    currentCompany: 'Tata Motors',
     industry: 'Automotive',
     workExperience: [
       {
-        company: 'Tesla',
+        company: 'Tata Motors',
         position: 'Hardware Engineer',
         startDate: new Date('2021-01-01'),
         current: true,
         description: 'Designing and testing electric vehicle components'
       },
       {
-        company: 'Intel',
+        company: 'Bosch India',
         position: 'Junior Engineer',
         startDate: new Date('2018-06-01'),
         endDate: new Date('2020-12-31'),
@@ -321,8 +318,8 @@ const sampleAlumni = [
       }
     ],
     socialLinks: {
-      linkedin: 'https://linkedin.com/in/michaelbrown',
-      github: 'https://github.com/michaelbrown'
+      linkedin: 'https://linkedin.com/in/rohanmehta',
+      github: 'https://github.com/rohanmehta'
     },
     bio: 'Hardware engineer passionate about sustainable technology and electric vehicles. Always excited to work on cutting-edge automotive innovations.',
     isAvailableForMentorship: false,
@@ -335,18 +332,18 @@ const sampleAlumni = [
     department: 'Data Science',
     specialization: 'Machine Learning',
     currentJobTitle: 'Data Scientist',
-    currentCompany: 'Netflix',
-    industry: 'Entertainment',
+    currentCompany: 'Flipkart',
+    industry: 'E-commerce',
     workExperience: [
       {
-        company: 'Netflix',
+        company: 'Flipkart',
         position: 'Data Scientist',
         startDate: new Date('2020-08-01'),
         current: true,
         description: 'Developing recommendation algorithms and content analysis models'
       },
       {
-        company: 'Spotify',
+        company: 'Zomato',
         position: 'Junior Data Scientist',
         startDate: new Date('2018-01-01'),
         endDate: new Date('2020-07-31'),
@@ -363,20 +360,20 @@ const sampleAlumni = [
       }
     ],
     socialLinks: {
-      linkedin: 'https://linkedin.com/in/emilydavis',
-      github: 'https://github.com/emilydavis'
+      linkedin: 'https://linkedin.com/in/nehakapoor',
+      github: 'https://github.com/nehakapoor'
     },
     bio: 'Data scientist with a passion for machine learning and recommendation systems. Love solving complex problems with data and creating impactful solutions.',
     isAvailableForMentorship: true,
     mentorshipAreas: ['Data Science', 'Machine Learning', 'Career Transition'],
     isAvailableForHiring: true,
     jobPreferences: {
-      location: ['Boston', 'Remote'],
+      location: ['Bengaluru', 'Remote'],
       remote: true,
       salaryRange: {
         min: 110000,
         max: 160000,
-        currency: 'USD'
+        currency: 'INR'
       }
     }
   },
@@ -387,18 +384,18 @@ const sampleAlumni = [
     department: 'Mechanical Engineering',
     specialization: 'Robotics',
     currentJobTitle: 'Robotics Engineer',
-    currentCompany: 'Boston Dynamics',
+    currentCompany: 'ABB India',
     industry: 'Robotics',
     workExperience: [
       {
-        company: 'Boston Dynamics',
+        company: 'ABB India',
         position: 'Robotics Engineer',
         startDate: new Date('2019-01-01'),
         current: true,
         description: 'Designing and programming advanced robotic systems'
       },
       {
-        company: 'iRobot',
+        company: 'Tata Elxsi',
         position: 'Mechanical Engineer',
         startDate: new Date('2016-06-01'),
         endDate: new Date('2018-12-31'),
@@ -415,8 +412,8 @@ const sampleAlumni = [
       }
     ],
     socialLinks: {
-      linkedin: 'https://linkedin.com/in/davidwilson',
-      website: 'https://davidwilson.robotics'
+      linkedin: 'https://linkedin.com/in/vikramsingh',
+      website: 'https://vikram.robotics'
     },
     bio: 'Robotics engineer fascinated by the intersection of mechanical design and artificial intelligence. Dedicated to advancing the field of autonomous robotics.',
     isAvailableForMentorship: true,
@@ -425,7 +422,7 @@ const sampleAlumni = [
   }
 ];
 
-// Sample events data
+// Sample events data (Indian cities)
 const sampleEvents = [
   {
     title: 'Annual Alumni Reunion 2024',
@@ -435,17 +432,17 @@ const sampleEvents = [
     endDate: new Date('2024-06-15T18:00:00Z'),
     location: {
       type: 'physical',
-      address: '123 University Ave',
-      city: 'University City',
-      state: 'CA',
-      country: 'USA'
+      address: 'IIT Bombay, Main Gate Road',
+      city: 'Mumbai',
+      state: 'Maharashtra',
+      country: 'India'
     },
     capacity: 500,
     registrationRequired: true,
     registrationDeadline: new Date('2024-06-01T23:59:59Z'),
     registrationFee: {
       amount: 50,
-      currency: 'USD',
+      currency: 'INR',
       description: 'Includes lunch, networking materials, and event swag'
     },
     tags: ['networking', 'reunion', 'career', 'social'],
@@ -462,10 +459,10 @@ const sampleEvents = [
     endDate: new Date('2024-03-20T17:00:00Z'),
     location: {
       type: 'hybrid',
-      address: '456 Tech Center Blvd',
-      city: 'Silicon Valley',
-      state: 'CA',
-      country: 'USA',
+      address: 'Manyata Tech Park',
+      city: 'Bengaluru',
+      state: 'Karnataka',
+      country: 'India',
       virtualLink: 'https://zoom.us/j/123456789'
     },
     capacity: 100,
@@ -490,10 +487,10 @@ const sampleEvents = [
     endDate: new Date('2024-04-10T21:00:00Z'),
     location: {
       type: 'physical',
-      address: '789 Innovation Hub',
-      city: 'Austin',
-      state: 'TX',
-      country: 'USA'
+      address: 'T-Hub',
+      city: 'Hyderabad',
+      state: 'Telangana',
+      country: 'India'
     },
     capacity: 150,
     registrationRequired: true,
@@ -543,10 +540,10 @@ const sampleEvents = [
     endDate: new Date('2024-05-05T16:00:00Z'),
     location: {
       type: 'physical',
-      address: '321 Research Center',
-      city: 'Boston',
-      state: 'MA',
-      country: 'USA'
+      address: 'IISC Campus',
+      city: 'Bengaluru',
+      state: 'Karnataka',
+      country: 'India'
     },
     capacity: 300,
     registrationRequired: true,
@@ -609,16 +606,16 @@ const seedDatabase = async () => {
     console.log('Database seeding completed successfully!');
     console.log('\nSample login credentials:');
     console.log('Admin: admin@alumni.com / admin123');
-    console.log('Alumni: john.smith@example.com / password123');
-    console.log('Alumni: sarah.johnson@example.com / password123');
-    console.log('Alumni: michael.brown@example.com / password123');
-    console.log('Alumni: emily.davis@example.com / password123');
-    console.log('Alumni: david.wilson@example.com / password123');
-    console.log('Students: alex.johnson@student.edu / student123');
-    console.log('Students: maria.garcia@student.edu / student123');
-    console.log('Students: james.wilson@student.edu / student123');
-    console.log('Students: sarah.lee@student.edu / student123');
-    console.log('Students: david.brown@student.edu / student123');
+    console.log('Alumni: aarav.sharma@example.com / password123');
+    console.log('Alumni: isha.verma@example.com / password123');
+    console.log('Alumni: rohan.mehta@example.com / password123');
+    console.log('Alumni: neha.kapoor@example.com / password123');
+    console.log('Alumni: vikram.singh@example.com / password123');
+    console.log('Students: ananya.rao@student.edu / student123');
+    console.log('Students: kunal.patel@student.edu / student123');
+    console.log('Students: priya.nair@student.edu / student123');
+    console.log('Students: arjun.iyer@student.edu / student123');
+    console.log('Students: simran.kaur@student.edu / student123');
 
   } catch (error) {
     console.error('Error seeding database:', error);

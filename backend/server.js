@@ -13,6 +13,7 @@ const alumniRoutes = require('./routes/alumni');
 const studentRoutes = require('./routes/students');
 const eventRoutes = require('./routes/events');
 const adminRoutes = require('./routes/admin');
+const internshipRoutes = require('./routes/internships');
 
 // Connect to database
 connectDB();
@@ -35,7 +36,7 @@ app.use(limiter);
 
 // CORS
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: process.env.FRONTEND_URL || ['http://localhost:3000', 'http://localhost:3001'],
   credentials: true
 }));
 
@@ -52,6 +53,7 @@ app.use('/api/alumni', alumniRoutes);
 app.use('/api/students', studentRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/internships', internshipRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
